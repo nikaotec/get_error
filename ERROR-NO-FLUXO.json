@@ -1,0 +1,146 @@
+{
+  "name": "ERROR-NO-FLUXO",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "34e8602a-bd7b-42c3-ad58-a1b0e2551a0d",
+              "name": "execution.url",
+              "value": "={{ $json.execution.url }}",
+              "type": "string"
+            },
+            {
+              "id": "d5d68d0b-4b28-4b50-964c-71ece3feefad",
+              "name": "execution.error.message",
+              "value": "={{ $json.execution.error.message }}",
+              "type": "string"
+            },
+            {
+              "id": "448d0b4d-d4c7-48cd-bdfd-c30c1379e548",
+              "name": "execution.lastNodeExecuted",
+              "value": "={{ $json.execution.lastNodeExecuted }}",
+              "type": "string"
+            },
+            {
+              "id": "de4cb971-225d-4630-b989-fbb5b076800d",
+              "name": "workflow.id",
+              "value": "={{ $json.workflow.id }}",
+              "type": "string"
+            },
+            {
+              "id": "0ec189e9-e929-4b8c-bb3d-68a5cdbc18e8",
+              "name": "workflow.name",
+              "value": "={{ $json.workflow.name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -160,
+        16
+      ],
+      "id": "21141e30-b70f-4469-a3f6-743a2b2600e3",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        16,
+        16
+      ],
+      "id": "905f6404-d731-4600-a402-db81c82a9087",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "Clinica",
+        "remoteJid": "5581995981890@c.us",
+        "messageText": "=Error Dispardo de Menssagend Whatsapp: {{ $json.data }}",
+        "options_message": {}
+      },
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        192,
+        16
+      ],
+      "id": "9927c014-02e3-4acc-84e4-3a12521f0da8",
+      "name": "Enviar texto1",
+      "credentials": {
+        "evolutionApi": {
+          "id": "m5z6y0yzmIOlr7jf",
+          "name": "Evolution account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -336,
+        16
+      ],
+      "id": "8c46ba4f-775f-4122-927d-e34c0a1020a7",
+      "name": "Error Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Enviar texto1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "2e95d607-6246-4940-8d23-9fc878fcf1fe",
+  "meta": {
+    "instanceId": "e850056af9ef800a8c20bc88c3f565ce739a66b912d5c278dca56d0ca4296dbb"
+  },
+  "id": "jDmJUI5e8gHixv0x",
+  "tags": []
+}
